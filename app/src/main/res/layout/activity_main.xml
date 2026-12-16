@@ -53,7 +53,7 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Player Setup Card -->
+    <!-- Player & Max Rounds Setup Card -->
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -66,63 +66,125 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
+            android:orientation="vertical"
             android:paddingStart="14dp"
-            android:paddingEnd="14dp"
             android:paddingTop="8dp"
+            android:paddingEnd="14dp"
             android:paddingBottom="8dp">
 
-            <TextView
-                android:id="@+id/tvPlayerCount"
-                android:layout_width="0dp"
+            <!-- Row 1: Player Count -->
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Players: 2"
-                android:textColor="#2A2229"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnMinusPlayer"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
-                android:insetLeft="0dp"
-                android:insetTop="0dp"
-                android:insetRight="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:padding="0dp"
-                android:text="−"
-                android:textColor="#4E3D58"
-                android:textSize="18sp"
-                app:backgroundTint="#F3EAF7"
-                app:cornerRadius="12dp" />
+                <TextView
+                    android:id="@+id/tvPlayerCount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Players: 2"
+                    android:textColor="#2A2229"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnPlusPlayer"
-                android:layout_width="38dp"
-                android:layout_height="38dp"
-                android:layout_marginStart="6dp"
-                android:insetLeft="0dp"
-                android:insetTop="0dp"
-                android:insetRight="0dp"
-                android:insetBottom="0dp"
-                android:minWidth="0dp"
-                android:minHeight="0dp"
-                android:padding="0dp"
-                android:text="+"
-                android:textColor="#4E3D58"
-                android:textSize="18sp"
-                app:backgroundTint="#F3EAF7"
-                app:cornerRadius="12dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMinusPlayer"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="−"
+                    android:textColor="#4E3D58"
+                    android:textSize="18sp"
+                    app:backgroundTint="#F3EAF7"
+                    app:cornerRadius="12dp" />
 
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPlusPlayer"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textColor="#4E3D58"
+                    android:textSize="18sp"
+                    app:backgroundTint="#F3EAF7"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+
+            <!-- Row 2: Max Rounds -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvMaxRounds"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Max Rounds: 5"
+                    android:textColor="#2A2229"
+                    android:textSize="15sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMinusRound"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="−"
+                    android:textColor="#4E3D58"
+                    android:textSize="18sp"
+                    app:backgroundTint="#F3EAF7"
+                    app:cornerRadius="12dp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnPlusRound"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_marginStart="6dp"
+                    android:insetLeft="0dp"
+                    android:insetTop="0dp"
+                    android:insetRight="0dp"
+                    android:insetBottom="0dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:padding="0dp"
+                    android:text="+"
+                    android:textColor="#4E3D58"
+                    android:textSize="18sp"
+                    app:backgroundTint="#F3EAF7"
+                    app:cornerRadius="12dp" />
+            </LinearLayout>
+
+            <!-- Row 3: Start Button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnStartGame"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="38dp"
-                android:layout_marginStart="10dp"
+                android:layout_marginTop="8dp"
                 android:insetTop="0dp"
                 android:insetBottom="0dp"
                 android:minWidth="0dp"
@@ -139,6 +201,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <!-- Turn & Status Card with Progress Bar -->
+
     <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
