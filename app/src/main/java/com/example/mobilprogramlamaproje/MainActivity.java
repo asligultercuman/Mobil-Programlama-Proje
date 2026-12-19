@@ -1,30 +1,32 @@
 package com.example.mobilprogramlamaproje;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.TextUtils;
+import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
-import androidx.appcompat.app.AlertDialog;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
-import java.util.Map;
-import java.util.TreeMap;
 
 public class MainActivity extends AppCompatActivity {
 
     private enum Phase {
-        SETUP,
         FIRST_PLAYER_CREATE,
         PLAYING_MELODY,
         PLAYER_REPEAT,
@@ -34,18 +36,12 @@ public class MainActivity extends AppCompatActivity {
 
     private static final long NOTE_PLAY_DELAY_MS = 500L; // 2 vuruş/saniye
     private static final int APPEND_COUNT = 3;
-    private static final int DEFAULT_BG_COLOR = Color.parseColor("#F8F4F6");
+    private static final int DEFAULT_BG_COLOR = Color.parseColor("#F7F4F1");
     private static final int ELIMINATED_BG_COLOR = Color.parseColor("#FADBD8");
 
-    private TextView tvPlayerCount;
-    private TextView tvMaxRounds;
     private TextView tvStatus;
     private TextView tvChainBadge;
-    private Button btnMinusPlayer;
-    private Button btnPlusPlayer;
-    private Button btnMinusRound;
-    private Button btnPlusRound;
-    private Button btnStartGame;
+    private LinearProgressIndicator progressTurn;
     private Button btnReplay;
     private Button btnAction;
     private final Button[] noteButtons = new Button[8];
@@ -61,23 +57,49 @@ public class MainActivity extends AppCompatActivity {
     private boolean[] actedInCurrentRound;
     private int currentPlayerIndex = 0;
 
-    private Phase currentPhase = Phase.SETUP;
+    private Phase currentPhase = Phase.FIRST_PLAYER_CREATE;
     private Phase phaseAfterPlayback = Phase.PLAYER_REPEAT;
 
     private final List<Integer> melody = new ArrayList<>();
     private final List<Integer> currentInput = new ArrayList<>();
     private int appendedThisTurn = 0;
 
+    private final ActivityResultLauncher<Intent> summaryLauncher =
+            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                Intent data = result.getData();
+                String action = data != null ? data.getStringExtra(SummaryActivity.EXTRA_ACTION) : null;
+                if (result.getResultCode() == RESULT_OK && SummaryActivity.ACTION_NEW_GAME.equals(action)) {
+                    startNewGame();
+                } else {
+                    finish();
+                }
+            });
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+        View root = findViewById(R.id.main);
+        final int initialLeft = root.getPaddingLeft();
+        final int initialTop = root.getPaddingTop();
+        final int initialRight = root.getPaddingRight();
+        final int initialBottom = root.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+            Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            v.setPadding(
+                    initialLeft + bars.left,
+                    initialTop + bars.top,
+                    initialRight + bars.right,
+                    initialBottom + bars.bottom
+            );
             return insets;
         });
+
+        int requestedPlayers = getIntent().getIntExtra(StartActivity.EXTRA_PLAYER_COUNT, 2);
+        int requestedRounds = getIntent().getIntExtra(StartActivity.EXTRA_MAX_ROUNDS, 5);
+        playerCount = Math.max(2, Math.min(8, requestedPlayers));
+        maxRounds = Math.max(1, Math.min(20, requestedRounds));
 
         int[] noteResIds = new int[]{
                 R.raw.note_c4,
@@ -94,20 +116,13 @@ public class MainActivity extends AppCompatActivity {
 
         bindViews();
         setupListeners();
-        updateSetupTexts();
-        enterSetupPhase("Oyuncu ve maksimum tur seçip Başlat'a basın");
+        startNewGame();
     }
 
     private void bindViews() {
-        tvPlayerCount = findViewById(R.id.tvPlayerCount);
-        tvMaxRounds = findViewById(R.id.tvMaxRounds);
         tvStatus = findViewById(R.id.tvStatus);
         tvChainBadge = findViewById(R.id.tvChainBadge);
-        btnMinusPlayer = findViewById(R.id.btnMinusPlayer);
-        btnPlusPlayer = findViewById(R.id.btnPlusPlayer);
-        btnMinusRound = findViewById(R.id.btnMinusRound);
-        btnPlusRound = findViewById(R.id.btnPlusRound);
-        btnStartGame = findViewById(R.id.btnStartGame);
+        progressTurn = findViewById(R.id.progressTurn);
         btnReplay = findViewById(R.id.btnReplay);
         btnAction = findViewById(R.id.btnAction);
 
@@ -122,53 +137,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void setupListeners() {
-        btnMinusPlayer.setOnClickListener(v -> {
-            if (currentPhase == Phase.SETUP && playerCount > 2) {
-                playerCount--;
-                updateSetupTexts();
-            }
-        });
-
-        btnPlusPlayer.setOnClickListener(v -> {
-            if (currentPhase == Phase.SETUP && playerCount < 8) {
-                playerCount++;
-                updateSetupTexts();
-            }
-        });
-
-        btnMinusRound.setOnClickListener(v -> {
-            if (currentPhase == Phase.SETUP && maxRounds > 1) {
-                maxRounds--;
-                updateSetupTexts();
-            }
-        });
-
-        btnPlusRound.setOnClickListener(v -> {
-            if (currentPhase == Phase.SETUP && maxRounds < 20) {
-                maxRounds++;
-                updateSetupTexts();
-            }
-        });
-
-        btnStartGame.setOnClickListener(v -> startNewGame());
-
         for (int i = 0; i < noteButtons.length; i++) {
             final int noteIndex = i;
             noteButtons[i].setOnClickListener(v -> handleNoteTap(noteIndex));
         }
 
         btnReplay.setOnClickListener(v -> {
-            if (!melody.isEmpty() && currentPhase != Phase.PLAYING_MELODY && currentPhase != Phase.SETUP && currentPhase != Phase.GAME_OVER) {
+            if (!melody.isEmpty() && currentPhase != Phase.PLAYING_MELODY && currentPhase != Phase.GAME_OVER) {
                 playMelodySequence(currentPhase);
             }
         });
 
         btnAction.setOnClickListener(v -> handleActionButton());
-    }
-
-    private void updateSetupTexts() {
-        tvPlayerCount.setText("Players: " + playerCount);
-        tvMaxRounds.setText("Max Rounds: " + maxRounds);
     }
 
     private void updateChainBadge() {
@@ -177,22 +157,10 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void enterSetupPhase(String statusMessage) {
-        handler.removeCallbacksAndMessages(null);
-        findViewById(R.id.main).setBackgroundColor(DEFAULT_BG_COLOR);
-        currentPhase = Phase.SETUP;
-        currentRound = 1;
-        melody.clear();
-        currentInput.clear();
-        appendedThisTurn = 0;
-        updateChainBadge();
-
-        setPlayerSetupEnabled(true);
-        setNoteButtonsEnabled(false);
-        btnReplay.setEnabled(false);
-        btnAction.setEnabled(false);
-        btnAction.setText("Bitti");
-        tvStatus.setText(statusMessage);
+    private void updateProgress(int value) {
+        if (progressTurn != null) {
+            progressTurn.setProgress(Math.max(0, Math.min(100, value)));
+        }
     }
 
     private void startNewGame() {
@@ -207,9 +175,9 @@ public class MainActivity extends AppCompatActivity {
         currentInput.clear();
         appendedThisTurn = 0;
         updateChainBadge();
+        updateProgress(0);
 
         currentPhase = Phase.FIRST_PLAYER_CREATE;
-        setPlayerSetupEnabled(false);
         setNoteButtonsEnabled(true);
         btnReplay.setEnabled(false);
         btnAction.setEnabled(true);
@@ -223,6 +191,7 @@ public class MainActivity extends AppCompatActivity {
         if (currentPhase == Phase.FIRST_PLAYER_CREATE) {
             melody.add(noteIndex);
             updateChainBadge();
+            updateProgress(100);
             tvStatus.setText("Tur 1 • Oyuncu 1 melodi uzunluğu: " + melody.size() + " (Bitti'ye basabilirsiniz)");
             return;
         }
@@ -241,8 +210,10 @@ public class MainActivity extends AppCompatActivity {
                 appendedThisTurn = 0;
                 currentPhase = Phase.PLAYER_APPEND_THREE;
                 btnAction.setEnabled(false);
+                updateProgress(0);
                 tvStatus.setText("Doğru! Oyuncu " + (currentPlayerIndex + 1) + ": 3 nota ekleyin (0/3)");
             } else {
+                updateProgress((currentInput.size() * 100) / melody.size());
                 tvStatus.setText("Tur " + currentRound + " • Oyuncu " + (currentPlayerIndex + 1) + ": (" + currentInput.size() + "/" + melody.size() + ")");
             }
             return;
@@ -252,6 +223,7 @@ public class MainActivity extends AppCompatActivity {
             melody.add(noteIndex);
             appendedThisTurn++;
             updateChainBadge();
+            updateProgress((appendedThisTurn * 100) / APPEND_COUNT);
 
             if (appendedThisTurn < APPEND_COUNT) {
                 tvStatus.setText("Doğru! Oyuncu " + (currentPlayerIndex + 1) + ": 3 nota ekleyin (" + appendedThisTurn + "/3)");
@@ -265,6 +237,7 @@ public class MainActivity extends AppCompatActivity {
         if (currentPhase == Phase.FIRST_PLAYER_CREATE) {
             if (melody.isEmpty()) {
                 tvStatus.setText("Oyuncu 1: En az 1 nota girip Bitti'ye basın");
+                Toast.makeText(this, "En az 1 nota girmelisiniz!", Toast.LENGTH_SHORT).show();
                 return;
             }
             actedInCurrentRound[0] = true;
@@ -274,6 +247,7 @@ public class MainActivity extends AppCompatActivity {
                 return;
             }
             currentPlayerIndex = nextPlayer;
+            Toast.makeText(this, "Melodi onaylandı! Sıra Oyuncu " + (currentPlayerIndex + 1) + "'de", Toast.LENGTH_SHORT).show();
             prepareRepeatTurn("");
         }
     }
@@ -299,6 +273,7 @@ public class MainActivity extends AppCompatActivity {
             currentRound++;
             actedInCurrentRound = new boolean[playerCount];
             updateChainBadge();
+            Toast.makeText(this, "Yeni Tur " + currentRound + " başlıyor!", Toast.LENGTH_SHORT).show();
         }
 
         currentPlayerIndex = nextPlayer;
@@ -313,7 +288,7 @@ public class MainActivity extends AppCompatActivity {
         findViewById(R.id.main).setBackgroundColor(ELIMINATED_BG_COLOR);
         Toast.makeText(this, "Oyuncu " + (eliminatedPlayer + 1) + " elendi!", Toast.LENGTH_SHORT).show();
         handler.postDelayed(() -> {
-            if (currentPhase != Phase.GAME_OVER && currentPhase != Phase.SETUP) {
+            if (currentPhase != Phase.GAME_OVER) {
                 findViewById(R.id.main).setBackgroundColor(DEFAULT_BG_COLOR);
             }
         }, 700L);
@@ -338,6 +313,7 @@ public class MainActivity extends AppCompatActivity {
             currentRound++;
             actedInCurrentRound = new boolean[playerCount];
             updateChainBadge();
+            Toast.makeText(this, "Yeni Tur " + currentRound + " başlıyor!", Toast.LENGTH_SHORT).show();
         }
 
         currentPlayerIndex = nextPlayer;
@@ -349,6 +325,7 @@ public class MainActivity extends AppCompatActivity {
         appendedThisTurn = 0;
         btnAction.setEnabled(false);
         btnAction.setText("Bitti");
+        updateProgress(0);
         playMelodySequence(Phase.PLAYER_REPEAT, prefixMessage + "Tur " + currentRound + " • Sıra: Oyuncu " + (currentPlayerIndex + 1));
     }
 
@@ -363,18 +340,34 @@ public class MainActivity extends AppCompatActivity {
         setNoteButtonsEnabled(false);
         btnReplay.setEnabled(false);
         tvStatus.setText(bannerText);
+        updateProgress(0);
 
-        for (int i = 0; i < melody.size(); i++) {
+        int totalNotes = melody.size();
+        for (int i = 0; i < totalNotes; i++) {
             final int noteToPlay = melody.get(i);
-            handler.postDelayed(() -> soundManager.playNote(noteToPlay), i * NOTE_PLAY_DELAY_MS);
+            final int step = i + 1;
+            handler.postDelayed(() -> {
+                soundManager.playNote(noteToPlay);
+                updateProgress((step * 100) / totalNotes);
+                if (noteToPlay >= 0 && noteToPlay < noteButtons.length) {
+                    noteButtons[noteToPlay].setSelected(true);
+                    handler.postDelayed(() -> noteButtons[noteToPlay].setSelected(false), 320L);
+                }
+            }, i * NOTE_PLAY_DELAY_MS);
         }
 
-        long totalDuration = melody.size() * NOTE_PLAY_DELAY_MS + 200L;
+        long totalDuration = totalNotes * NOTE_PLAY_DELAY_MS + 200L;
         handler.postDelayed(() -> {
             currentPhase = phaseAfterPlayback;
             setNoteButtonsEnabled(true);
             btnReplay.setEnabled(true);
-            tvStatus.setText("Tur " + currentRound + " • Sıra: Oyuncu " + (currentPlayerIndex + 1) + " (" + melody.size() + " nota)");
+            if (currentPhase == Phase.PLAYER_APPEND_THREE) {
+                updateProgress((appendedThisTurn * 100) / APPEND_COUNT);
+                tvStatus.setText("Doğru! Oyuncu " + (currentPlayerIndex + 1) + ": 3 nota ekleyin (" + appendedThisTurn + "/3)");
+            } else {
+                updateProgress((currentInput.size() * 100) / Math.max(1, melody.size()));
+                tvStatus.setText("Tur " + currentRound + " • Sıra: Oyuncu " + (currentPlayerIndex + 1) + " (" + melody.size() + " nota)");
+            }
         }, totalDuration);
     }
 
@@ -398,59 +391,23 @@ public class MainActivity extends AppCompatActivity {
         return -1;
     }
 
-    private String buildLeaderboardText(List<Integer> survivors) {
-        StringBuilder sb = new StringBuilder();
-        int currentRank = 1;
-
-        if (!survivors.isEmpty()) {
-            sb.append("#").append(currentRank).append(": ")
-                    .append(formatPlayerGroup(survivors))
-                    .append(survivors.size() > 1 ? " (Eşit 1.lik)" : " (Kazanan)")
-                    .append("\n");
-            currentRank += survivors.size();
-        }
-
-        // Aynı turda elenenleri grupla ve en son elenen turdan ilk elenen tura doğru sırala
-        TreeMap<Integer, List<Integer>> eliminatedByRoundDesc = new TreeMap<>(Collections.reverseOrder());
-        for (int i = 0; i < playerCount; i++) {
-            if (eliminated[i]) {
-                int round = eliminatedInRound[i] > 0 ? eliminatedInRound[i] : 1;
-                eliminatedByRoundDesc.computeIfAbsent(round, k -> new ArrayList<>()).add(i + 1);
-            }
-        }
-
-        for (Map.Entry<Integer, List<Integer>> entry : eliminatedByRoundDesc.entrySet()) {
-            List<Integer> tiedPlayers = entry.getValue();
-            String tieLabel = tiedPlayers.size() > 1 ? " (Eşit sıra - Tur " + entry.getKey() + ")" : " (Elenen - Tur " + entry.getKey() + ")";
-            sb.append("#").append(currentRank).append(": ")
-                    .append(formatPlayerGroup(tiedPlayers))
-                    .append(tieLabel)
-                    .append("\n");
-            currentRank += tiedPlayers.size();
-        }
-
-        sb.append("\nTamamlanan Tur: ").append(currentRound).append("/").append(maxRounds);
-        sb.append("\nSon Melodi Uzunluğu: ").append(melody.size());
-        return sb.toString();
-    }
-
     private String formatPlayerGroup(List<Integer> playerNumbers) {
         List<String> labels = new ArrayList<>();
         for (int playerNum : playerNumbers) {
             labels.add("Oyuncu " + playerNum);
         }
-        return String.join(", ", labels);
+        return TextUtils.join(", ", labels);
     }
 
     private void finishGame() {
         handler.removeCallbacksAndMessages(null);
         currentPhase = Phase.GAME_OVER;
-        setPlayerSetupEnabled(true);
         setNoteButtonsEnabled(false);
         btnReplay.setEnabled(false);
         btnAction.setEnabled(false);
+        updateProgress(100);
 
-        List<Integer> survivors = new ArrayList<>();
+        ArrayList<Integer> survivors = new ArrayList<>();
         for (int i = 0; i < playerCount; i++) {
             if (!eliminated[i]) {
                 survivors.add(i + 1);
@@ -468,21 +425,16 @@ public class MainActivity extends AppCompatActivity {
 
         tvStatus.setText(summary);
 
-        new AlertDialog.Builder(this)
-                .setTitle("Liderlik Tablosu")
-                .setMessage(buildLeaderboardText(survivors))
-                .setCancelable(false)
-                .setPositiveButton("Yeni oyun", (dialog, which) -> startNewGame())
-                .setNegativeButton("Ana menü", (dialog, which) -> enterSetupPhase("Oyuncu ve maksimum tur seçip Başlat'a basın"))
-                .show();
-    }
-
-    private void setPlayerSetupEnabled(boolean enabled) {
-        btnMinusPlayer.setEnabled(enabled);
-        btnPlusPlayer.setEnabled(enabled);
-        btnMinusRound.setEnabled(enabled);
-        btnPlusRound.setEnabled(enabled);
-        btnStartGame.setEnabled(enabled);
+        Intent summaryIntent = new Intent(this, SummaryActivity.class);
+        summaryIntent.putExtra(SummaryActivity.EXTRA_PLAYER_COUNT, playerCount);
+        summaryIntent.putIntegerArrayListExtra(SummaryActivity.EXTRA_SURVIVORS, survivors);
+        summaryIntent.putExtra(SummaryActivity.EXTRA_ELIMINATED, eliminated);
+        summaryIntent.putExtra(SummaryActivity.EXTRA_ELIMINATED_IN_ROUND, eliminatedInRound);
+        summaryIntent.putExtra(SummaryActivity.EXTRA_CURRENT_ROUND, currentRound);
+        summaryIntent.putExtra(SummaryActivity.EXTRA_MAX_ROUNDS, maxRounds);
+        summaryIntent.putExtra(SummaryActivity.EXTRA_MELODY_LENGTH, melody.size());
+        summaryIntent.putExtra(SummaryActivity.EXTRA_SUMMARY_TITLE, summary);
+        summaryLauncher.launch(summaryIntent);
     }
 
     private void setNoteButtonsEnabled(boolean enabled) {

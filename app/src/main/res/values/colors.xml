@@ -2,4 +2,48 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Surfaces & Borders (Warm Oat / Lilac) -->
+    <color name="bg_canvas">#F7F4F1</color>
+    <color name="surface_card">#FFFFFF</color>
+    <color name="surface_highlight">#F3EDF9</color>
+    <color name="surface_badge">#EAE0F7</color>
+    <color name="stroke_card">#E8E1DC</color>
+    <color name="stroke_highlight">#DFD1F2</color>
+    <color name="divider_subtle">#EFE9E4</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#27212C</color>
+    <color name="text_secondary">#6B6070</color>
+    <color name="text_accent">#573E82</color>
+
+    <!-- Button Hierarchy -->
+    <color name="btn_primary_bg">#6F4EB5</color>
+    <color name="btn_primary_text">#FFFFFF</color>
+    <color name="btn_secondary_bg">#EFE9E1</color>
+    <color name="btn_secondary_stroke">#D8CEC2</color>
+    <color name="btn_secondary_text">#3F3630</color>
+
+    <!-- Progress Indicator -->
+    <color name="progress_indicator">#6F4EB5</color>
+    <color name="progress_track">#E4DAEE</color>
+
+    <!-- Balanced Pastel Note Pads -->
+    <color name="pad_ripple">#2E6F4EB5</color>
+    <color name="pad_c4_bg">#F6DCE4</color>
+    <color name="pad_c4_text">#3F2933</color>
+    <color name="pad_d4_bg">#E8DDF6</color>
+    <color name="pad_d4_text">#35284A</color>
+    <color name="pad_e4_bg">#F3E6D8</color>
+    <color name="pad_e4_text">#463628</color>
+    <color name="pad_f4_bg">#DCEFE9</color>
+    <color name="pad_f4_text">#263D37</color>
+    <color name="pad_g4_bg">#F4D5DF</color>
+    <color name="pad_g4_text">#3F2933</color>
+    <color name="pad_a4_bg">#DFD2F4</color>
+    <color name="pad_a4_text">#35284A</color>
+    <color name="pad_b4_bg">#EDE0CF</color>
+    <color name="pad_b4_text">#463628</color>
+    <color name="pad_c5_bg">#D3EAE5</color>
+    <color name="pad_c5_text">#263D37</color>
 </resources>
