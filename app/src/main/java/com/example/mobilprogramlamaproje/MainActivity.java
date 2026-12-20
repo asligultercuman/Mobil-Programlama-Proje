@@ -35,10 +35,14 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private static final long NOTE_PLAY_DELAY_MS = 500L; // 2 vuruş/saniye
+    private static final long ELIMINATED_FLASH_MS = 700L;
+    private static final long TURN_TRANSITION_DELAY_MS = 950L; // ses çakışmasını önlemek için
+    private static final long GAME_OVER_DELAY_MS = 1100L;
     private static final int APPEND_COUNT = 3;
     private static final int DEFAULT_BG_COLOR = Color.parseColor("#F7F4F1");
     private static final int ELIMINATED_BG_COLOR = Color.parseColor("#FADBD8");
 
+    private View rootView;
     private TextView tvStatus;
     private TextView tvChainBadge;
     private LinearProgressIndicator progressTurn;
@@ -48,6 +52,10 @@ public class MainActivity extends AppCompatActivity {
 
     private SoundManager soundManager;
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private final List<Runnable> melodyRunnables = new ArrayList<>();
+    private Runnable resetBgRunnable;
+    private Runnable transitionRunnable;
+    private Runnable gameOverRunnable;
 
     private int playerCount = 2;
     private int maxRounds = 5;
@@ -80,12 +88,12 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
-        View root = findViewById(R.id.main);
-        final int initialLeft = root.getPaddingLeft();
-        final int initialTop = root.getPaddingTop();
-        final int initialRight = root.getPaddingRight();
-        final int initialBottom = root.getPaddingBottom();
-        ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
+        rootView = findViewById(R.id.main);
+        final int initialLeft = rootView.getPaddingLeft();
+        final int initialTop = rootView.getPaddingTop();
+        final int initialRight = rootView.getPaddingRight();
+        final int initialBottom = rootView.getPaddingBottom();
+        ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
             v.setPadding(
                     initialLeft + bars.left,
@@ -151,6 +159,34 @@ public class MainActivity extends AppCompatActivity {
         btnAction.setOnClickListener(v -> handleActionButton());
     }
 
+    private void cancelMelodyCallbacks() {
+        for (Runnable r : melodyRunnables) {
+            handler.removeCallbacks(r);
+        }
+        melodyRunnables.clear();
+    }
+
+    private void cancelPendingTransitions() {
+        if (transitionRunnable != null) {
+            handler.removeCallbacks(transitionRunnable);
+            transitionRunnable = null;
+        }
+        if (gameOverRunnable != null) {
+            handler.removeCallbacks(gameOverRunnable);
+            gameOverRunnable = null;
+        }
+    }
+
+    private void resetBackgroundNow() {
+        if (resetBgRunnable != null) {
+            handler.removeCallbacks(resetBgRunnable);
+            resetBgRunnable = null;
+        }
+        if (rootView != null) {
+            rootView.setBackgroundColor(DEFAULT_BG_COLOR);
+        }
+    }
+
     private void updateChainBadge() {
         if (tvChainBadge != null) {
             tvChainBadge.setText("Tur " + currentRound + "/" + maxRounds + " • " + melody.size());
@@ -164,8 +200,9 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startNewGame() {
-        handler.removeCallbacksAndMessages(null);
-        findViewById(R.id.main).setBackgroundColor(DEFAULT_BG_COLOR);
+        cancelMelodyCallbacks();
+        cancelPendingTransitions();
+        resetBackgroundNow();
         currentRound = 1;
         eliminated = new boolean[playerCount];
         eliminatedInRound = new int[playerCount];
@@ -243,7 +280,7 @@ public class MainActivity extends AppCompatActivity {
             actedInCurrentRound[0] = true;
             int nextPlayer = findNextActivePlayer(0);
             if (nextPlayer == -1 || countActivePlayers() <= 1) {
-                finishGame();
+                scheduleFinishGame();
                 return;
             }
             currentPlayerIndex = nextPlayer;
@@ -254,20 +291,20 @@ public class MainActivity extends AppCompatActivity {
 
     private void advanceAfterPlayerCompletedTurn() {
         if (countActivePlayers() <= 1) {
-            finishGame();
+            scheduleFinishGame();
             return;
         }
 
         int nextPlayer = findNextActivePlayer(currentPlayerIndex);
         if (nextPlayer == -1) {
-            finishGame();
+            scheduleFinishGame();
             return;
         }
 
         boolean roundFinished = nextPlayer <= currentPlayerIndex;
         if (roundFinished) {
             if (currentRound >= maxRounds) {
-                finishGame();
+                scheduleFinishGame();
                 return;
             }
             currentRound++;
@@ -281,46 +318,67 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void handlePlayerEliminated() {
+        cancelMelodyCallbacks();
+        cancelPendingTransitions();
+
         int eliminatedPlayer = currentPlayerIndex;
         eliminated[eliminatedPlayer] = true;
         eliminatedInRound[eliminatedPlayer] = currentRound;
 
-        findViewById(R.id.main).setBackgroundColor(ELIMINATED_BG_COLOR);
+        currentPhase = Phase.PLAYING_MELODY;
+        setNoteButtonsEnabled(false);
+        btnReplay.setEnabled(false);
+        btnAction.setEnabled(false);
+
+        if (rootView != null) {
+            rootView.setBackgroundColor(ELIMINATED_BG_COLOR);
+        }
         Toast.makeText(this, "Oyuncu " + (eliminatedPlayer + 1) + " elendi!", Toast.LENGTH_SHORT).show();
-        handler.postDelayed(() -> {
-            if (currentPhase != Phase.GAME_OVER) {
-                findViewById(R.id.main).setBackgroundColor(DEFAULT_BG_COLOR);
-            }
-        }, 700L);
+
+        resetBgRunnable = this::resetBackgroundNow;
+        handler.postDelayed(resetBgRunnable, ELIMINATED_FLASH_MS);
 
         if (countActivePlayers() <= 1) {
-            finishGame();
+            scheduleFinishGame();
             return;
         }
 
         int nextPlayer = findNextActivePlayer(eliminatedPlayer);
         if (nextPlayer == -1) {
-            finishGame();
+            scheduleFinishGame();
             return;
         }
 
         boolean roundFinished = nextPlayer <= eliminatedPlayer;
         if (roundFinished) {
             if (currentRound >= maxRounds) {
-                finishGame();
+                scheduleFinishGame();
                 return;
             }
             currentRound++;
             actedInCurrentRound = new boolean[playerCount];
             updateChainBadge();
-            Toast.makeText(this, "Yeni Tur " + currentRound + " başlıyor!", Toast.LENGTH_SHORT).show();
         }
 
-        currentPlayerIndex = nextPlayer;
-        prepareRepeatTurn("Oyuncu " + (eliminatedPlayer + 1) + " elendi. ");
+        final int targetPlayer = nextPlayer;
+        final boolean isNewRound = roundFinished;
+        transitionRunnable = () -> {
+            transitionRunnable = null;
+            resetBackgroundNow();
+            if (currentPhase == Phase.GAME_OVER) {
+                return;
+            }
+            currentPlayerIndex = targetPlayer;
+            if (isNewRound) {
+                Toast.makeText(this, "Yeni Tur " + currentRound + " başlıyor!", Toast.LENGTH_SHORT).show();
+            }
+            prepareRepeatTurn("Oyuncu " + (eliminatedPlayer + 1) + " elendi. " + (isNewRound ? "Yeni Tur " + currentRound + "! " : ""));
+        };
+        handler.postDelayed(transitionRunnable, TURN_TRANSITION_DELAY_MS);
     }
 
     private void prepareRepeatTurn(String prefixMessage) {
+        resetBackgroundNow();
         currentInput.clear();
         appendedThisTurn = 0;
         btnAction.setEnabled(false);
@@ -334,7 +392,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void playMelodySequence(Phase nextPhase, String bannerText) {
-        handler.removeCallbacksAndMessages(null);
+        cancelMelodyCallbacks();
+        resetBackgroundNow();
         phaseAfterPlayback = nextPhase;
         currentPhase = Phase.PLAYING_MELODY;
         setNoteButtonsEnabled(false);
@@ -346,18 +405,23 @@ public class MainActivity extends AppCompatActivity {
         for (int i = 0; i < totalNotes; i++) {
             final int noteToPlay = melody.get(i);
             final int step = i + 1;
-            handler.postDelayed(() -> {
+            Runnable playStep = () -> {
                 soundManager.playNote(noteToPlay);
                 updateProgress((step * 100) / totalNotes);
                 if (noteToPlay >= 0 && noteToPlay < noteButtons.length) {
-                    noteButtons[noteToPlay].setSelected(true);
-                    handler.postDelayed(() -> noteButtons[noteToPlay].setSelected(false), 320L);
+                    Button btn = noteButtons[noteToPlay];
+                    btn.setSelected(true);
+                    Runnable unselect = () -> btn.setSelected(false);
+                    melodyRunnables.add(unselect);
+                    handler.postDelayed(unselect, 320L);
                 }
-            }, i * NOTE_PLAY_DELAY_MS);
+            };
+            melodyRunnables.add(playStep);
+            handler.postDelayed(playStep, i * NOTE_PLAY_DELAY_MS);
         }
 
         long totalDuration = totalNotes * NOTE_PLAY_DELAY_MS + 200L;
-        handler.postDelayed(() -> {
+        Runnable finishPlayback = () -> {
             currentPhase = phaseAfterPlayback;
             setNoteButtonsEnabled(true);
             btnReplay.setEnabled(true);
@@ -368,7 +432,9 @@ public class MainActivity extends AppCompatActivity {
                 updateProgress((currentInput.size() * 100) / Math.max(1, melody.size()));
                 tvStatus.setText("Tur " + currentRound + " • Sıra: Oyuncu " + (currentPlayerIndex + 1) + " (" + melody.size() + " nota)");
             }
-        }, totalDuration);
+        };
+        melodyRunnables.add(finishPlayback);
+        handler.postDelayed(finishPlayback, totalDuration);
     }
 
     private int countActivePlayers() {
@@ -399,14 +465,24 @@ public class MainActivity extends AppCompatActivity {
         return TextUtils.join(", ", labels);
     }
 
-    private void finishGame() {
-        handler.removeCallbacksAndMessages(null);
+    private void scheduleFinishGame() {
+        cancelMelodyCallbacks();
+        cancelPendingTransitions();
         currentPhase = Phase.GAME_OVER;
         setNoteButtonsEnabled(false);
         btnReplay.setEnabled(false);
         btnAction.setEnabled(false);
         updateProgress(100);
 
+        gameOverRunnable = () -> {
+            gameOverRunnable = null;
+            resetBackgroundNow();
+            finishGameNow();
+        };
+        handler.postDelayed(gameOverRunnable, GAME_OVER_DELAY_MS);
+    }
+
+    private void finishGameNow() {
         ArrayList<Integer> survivors = new ArrayList<>();
         for (int i = 0; i < playerCount; i++) {
             if (!eliminated[i]) {
@@ -445,7 +521,12 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onDestroy() {
-        handler.removeCallbacksAndMessages(null);
+        cancelMelodyCallbacks();
+        cancelPendingTransitions();
+        if (resetBgRunnable != null) {
+            handler.removeCallbacks(resetBgRunnable);
+            resetBgRunnable = null;
+        }
         if (soundManager != null) {
             soundManager.release();
         }

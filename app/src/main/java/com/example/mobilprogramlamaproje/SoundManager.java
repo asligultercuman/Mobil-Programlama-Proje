@@ -5,8 +5,11 @@ import android.media.AudioAttributes;
 import android.media.SoundPool;
 
 public class SoundManager {
+    private static final float DEFAULT_VOLUME = 0.8f;
+
     private final SoundPool soundPool;
     private final int[] soundIds;
+    private final int[] activeStreamIds;
     private final boolean[] loaded;
 
     public SoundManager(Context context, int[] rawResIds) {
@@ -21,6 +24,7 @@ public class SoundManager {
                 .build();
 
         soundIds = new int[rawResIds.length];
+        activeStreamIds = new int[rawResIds.length];
         loaded = new boolean[rawResIds.length];
 
         soundPool.setOnLoadCompleteListener((pool, sampleId, status) -> {
@@ -36,6 +40,7 @@ public class SoundManager {
 
         for (int i = 0; i < rawResIds.length; i++) {
             soundIds[i] = soundPool.load(context, rawResIds[i], 1);
+            activeStreamIds[i] = 0;
         }
     }
 
@@ -44,11 +49,32 @@ public class SoundManager {
             return;
         }
         if (loaded[index]) {
-            soundPool.play(soundIds[index], 1.0f, 1.0f, 1, 0, 1.0f);
+            if (activeStreamIds[index] != 0) {
+                soundPool.stop(activeStreamIds[index]);
+            }
+            int streamId = soundPool.play(
+                    soundIds[index],
+                    DEFAULT_VOLUME,
+                    DEFAULT_VOLUME,
+                    1,
+                    0,
+                    1.0f
+            );
+            activeStreamIds[index] = streamId;
+        }
+    }
+
+    public void stopAll() {
+        for (int i = 0; i < activeStreamIds.length; i++) {
+            if (activeStreamIds[i] != 0) {
+                soundPool.stop(activeStreamIds[i]);
+                activeStreamIds[i] = 0;
+            }
         }
     }
 
     public void release() {
+        stopAll();
         soundPool.release();
     }
 }
