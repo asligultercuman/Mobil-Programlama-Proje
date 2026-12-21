@@ -534,6 +534,18 @@ public class MainActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onStart() {
+        super.onStart();
+        soundManager.resume();
+    }
+
+    @Override
+    protected void onStop() {
+        soundManager.pause();
+        super.onStop();
+    }
+
+    @Override
     protected void onDestroy() {
         cancelMelodyCallbacks();
         cancelPendingTransitions();

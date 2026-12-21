@@ -75,8 +75,6 @@ public class StartActivity extends AppCompatActivity {
             return insets;
         });
 
-        evrenApiClient = new EvrenApiClient();
-
         tvPlayerCountValue = findViewById(R.id.tvPlayerCountValue);
         tvMaxRoundsValue = findViewById(R.id.tvMaxRoundsValue);
         tvChallengePreview = findViewById(R.id.tvChallengePreview);
@@ -154,6 +152,10 @@ public class StartActivity extends AppCompatActivity {
         btnAiChallenge.setEnabled(false);
         btnAiChallenge.setText("Yükleniyor...");
 
+        // Ağ kütüphanesi açılışı yavaşlatmasın diye ilk kullanımda hazırlanır.
+        if (evrenApiClient == null) {
+            evrenApiClient = new EvrenApiClient();
+        }
         activeChallengeCall = evrenApiClient.fetchChallenge((challenge, fromAi) -> {
             if (isFinishing() || isDestroyed()) {
                 return;
