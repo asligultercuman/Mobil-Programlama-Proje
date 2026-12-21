@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="360dp"
+    android:height="800dp"
+    android:viewportWidth="360"
+    android:viewportHeight="800">
+
+    <!-- Top-Left Corner: Soft Lilac Waves + Blush Eighth Note -->
+    <path
+        android:pathData="M-12,96 C26,76 58,42 112,18 C134,8 152,0 170,-10"
+        android:strokeWidth="3"
+        android:strokeColor="#8E6BB8"
+        android:strokeAlpha="0.14"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M-8,122 C24,104 48,76 86,56"
+        android:strokeWidth="2.2"
+        android:strokeColor="#8DC7BE"
+        android:strokeAlpha="0.12"
+        android:strokeLineCap="round" />
+
+    <!-- Blush Eighth Note (Top-Left) -->
+    <path
+        android:fillColor="#F3A6BD"
+        android:fillAlpha="0.15"
+        android:pathData="M34,76 C28,76 23,80 23,85 C23,90 28,93 34,92 C40,91 44,86 44,81 L44,44 C50,48 56,54 55,63 C59,56 59,46 51,39 C47,36 44,33 44,29 L39,29 L39,77 C37,76 36,76 34,76 Z" />
+
+    <!-- Top-Right Corner: Sage Wave + Lilac Beamed Note -->
+    <path
+        android:pathData="M214,-8 C252,18 290,34 328,72 C346,90 358,108 372,126"
+        android:strokeWidth="3"
+        android:strokeColor="#8DC7BE"
+        android:strokeAlpha="0.15"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M258,-6 C292,16 322,32 368,68"
+        android:strokeWidth="2.2"
+        android:strokeColor="#F3A6BD"
+        android:strokeAlpha="0.13"
+        android:strokeLineCap="round" />
+
+    <!-- Lilac Beamed Eighth Notes (Top-Right) -->
+    <path
+        android:fillColor="#8E6BB8"
+        android:fillAlpha="0.13"
+        android:pathData="M304,36 L342,28 L342,74 C342,80 337,84 331,85 C325,86 321,82 321,78 C321,73 326,69 332,69 C334,69 336,70 337,71 L337,40 L309,46 L309,81 C309,87 304,91 298,92 C292,93 288,89 288,85 C288,80 293,76 299,76 C301,76 303,77 304,78 Z" />
+
+    <!-- Mid-Left Outer Edge Accent -->
+    <path
+        android:pathData="M-6,322 C16,348 16,386 4,414 C-4,432 -4,454 10,474"
+        android:strokeWidth="2.4"
+        android:strokeColor="#8DC7BE"
+        android:strokeAlpha="0.12"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="#F3A6BD"
+        android:fillAlpha="0.12"
+        android:pathData="M18,392 C13,392 9,395 9,399 C9,403 13,406 18,405 C23,404 26,400 26,396 L26,367 C30,370 34,375 34,381 C37,376 37,368 31,363 C28,360 26,358 26,355 L22,355 L22,393 C21,392 19,392 18,392 Z" />
+
+    <!-- Mid-Right Outer Edge Accent -->
+    <path
+        android:pathData="M366,346 C344,372 344,410 356,438 C364,456 364,478 350,498"
+        android:strokeWidth="2.4"
+        android:strokeColor="#F3A6BD"
+        android:strokeAlpha="0.13"
+        android:strokeLineCap="round" />
+
+    <path
+        android:fillColor="#8E6BB8"
+        android:fillAlpha="0.12"
+        android:pathData="M338,424 C333,424 329,427 329,431 C329,435 333,438 338,437 C343,436 346,432 346,428 L346,399 C350,402 354,407 354,413 C357,408 357,400 351,395 C348,392 346,390 346,387 L342,387 L342,425 C341,424 339,424 338,424 Z" />
+
+    <!-- Bottom-Left Corner: Blush Wave + Sage Beamed Note -->
+    <path
+        android:pathData="M-12,684 C20,714 52,734 94,762 C118,778 136,792 154,810"
+        android:strokeWidth="3"
+        android:strokeColor="#F3A6BD"
+        android:strokeAlpha="0.14"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M-8,724 C22,746 48,766 86,808"
+        android:strokeWidth="2.2"
+        android:strokeColor="#8E6BB8"
+        android:strokeAlpha="0.12"
+        android:strokeLineCap="round" />
+
+    <!-- Sage Beamed Eighth Notes (Bottom-Left) -->
+    <path
+        android:fillColor="#8DC7BE"
+        android:fillAlpha="0.15"
+        android:pathData="M32,718 L70,710 L70,756 C70,762 65,766 59,767 C53,768 49,764 49,760 C49,755 54,751 60,751 C62,751 64,752 65,753 L65,722 L37,728 L37,763 C37,769 32,773 26,774 C20,775 16,771 16,767 C16,762 21,758 27,758 C29,758 31,759 32,760 Z" />
+
+    <!-- Bottom-Right Corner: Lilac Wave + Blush Eighth Note -->
+    <path
+        android:pathData="M372,692 C334,716 302,748 250,776 C228,788 210,798 194,810"
+        android:strokeWidth="3"
+        android:strokeColor="#8E6BB8"
+        android:strokeAlpha="0.15"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M368,728 C338,748 312,772 276,806"
+        android:strokeWidth="2.2"
+        android:strokeColor="#8DC7BE"
+        android:strokeAlpha="0.13"
+        android:strokeLineCap="round" />
+
+    <!-- Blush Eighth Note (Bottom-Right) -->
+    <path
+        android:fillColor="#F3A6BD"
+        android:fillAlpha="0.15"
+        android:pathData="M318,750 C312,750 307,754 307,759 C307,764 312,767 318,766 C324,765 328,760 328,755 L328,718 C334,722 340,728 339,737 C343,730 343,720 335,713 C331,710 328,707 328,703 L323,703 L323,751 C321,750 320,750 318,750 Z" />
+
+</vector>

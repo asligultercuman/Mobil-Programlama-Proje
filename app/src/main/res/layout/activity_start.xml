@@ -1,16 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/startMain"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_canvas"
-    android:clipToPadding="false"
-    android:fillViewport="true"
-    android:paddingStart="24dp"
-    android:paddingTop="20dp"
-    android:paddingEnd="24dp"
-    android:paddingBottom="20dp">
+    android:background="@color/bg_canvas">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_music_notes_edges" />
+
+    <ScrollView
+        android:id="@+id/startMain"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/transparent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingStart="24dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="24dp"
+        android:paddingBottom="20dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -46,7 +58,7 @@
                     android:paddingTop="6dp"
                     android:paddingEnd="14dp"
                     android:paddingBottom="6dp"
-                    android:text="Mod C • Melodi Zinciri"
+                    android:text="Melodi Zinciri"
                     android:textColor="@color/text_accent"
                     android:textSize="12sp"
                     android:textStyle="bold" />
@@ -55,7 +67,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
-                    android:text="MusicNotes"
+                    android:text="@string/app_name"
                     android:textColor="@color/text_primary"
                     android:textSize="30sp"
                     android:textStyle="bold" />
@@ -285,5 +297,6 @@
             android:textStyle="bold"
             app:backgroundTint="@color/btn_primary_bg"
             app:cornerRadius="18dp" />
-    </LinearLayout>
-</ScrollView>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

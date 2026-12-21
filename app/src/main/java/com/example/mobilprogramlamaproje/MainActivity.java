@@ -39,7 +39,7 @@ public class MainActivity extends AppCompatActivity {
     private static final long TURN_TRANSITION_DELAY_MS = 950L; // ses çakışmasını önlemek için
     private static final long GAME_OVER_DELAY_MS = 1100L;
     private static final int APPEND_COUNT = 3;
-    private static final int DEFAULT_BG_COLOR = Color.parseColor("#F7F4F1");
+    private static final int DEFAULT_BG_COLOR = Color.TRANSPARENT;
     private static final int ELIMINATED_BG_COLOR = Color.parseColor("#FADBD8");
 
     private View rootView;
