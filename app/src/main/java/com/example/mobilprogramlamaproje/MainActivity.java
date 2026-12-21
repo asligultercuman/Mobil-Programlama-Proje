@@ -121,7 +121,7 @@ public class MainActivity extends AppCompatActivity {
                 R.raw.note_c5
         };
 
-        soundManager = new SoundManager(this, noteResIds);
+        soundManager = new SoundManager(this, noteResIds, VoiceNotes.isEnabled(this));
 
         bindViews();
         applyRoundChallengeBanner();

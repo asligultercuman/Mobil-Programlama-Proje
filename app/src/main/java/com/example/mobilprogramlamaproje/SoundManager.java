@@ -33,19 +33,22 @@ public class SoundManager {
 
     private final Context appContext;
     private final int[] rawResIds;
+    private final boolean useVoiceNotes;
     private final Queue<Integer> commands = new ConcurrentLinkedQueue<>();
     private final Object lock = new Object();
     private boolean active = false;   // lock ile korunur
     private boolean released = false; // lock ile korunur
 
-    public SoundManager(Context context, int[] rawResIds) {
+    /** useVoiceNotes true ise oyuncunun sesinden üretilen notalar, okunamazsa rawResIds çalınır. */
+    public SoundManager(Context context, int[] rawResIds, boolean useVoiceNotes) {
         this.appContext = context.getApplicationContext();
         this.rawResIds = rawResIds.clone();
+        this.useVoiceNotes = useVoiceNotes;
         new Thread(this::runAudio, "note-audio").start();
     }
 
     public void playNote(int index) {
-        if (index >= 0 && index < rawResIds.length) {
+        if (index >= 0) {
             commands.add(index);
         }
     }
@@ -82,9 +85,12 @@ public class SoundManager {
         Process.setThreadPriority(Process.THREAD_PRIORITY_URGENT_AUDIO);
         AudioTrack track = null;
         try {
-            short[][] notes = new short[rawResIds.length][];
-            for (int i = 0; i < rawResIds.length; i++) {
-                notes[i] = readWav(rawResIds[i]);
+            short[][] notes = useVoiceNotes ? VoiceNotes.load(appContext) : null;
+            if (notes == null) {
+                notes = new short[rawResIds.length][];
+                for (int i = 0; i < rawResIds.length; i++) {
+                    notes[i] = readWav(rawResIds[i]);
+                }
             }
             track = createTrack();
             playLoop(track, notes);
@@ -132,7 +138,7 @@ public class SoundManager {
             while ((command = commands.poll()) != null) {
                 if (command == STOP_ALL) {
                     mixer.stopAll();
-                } else {
+                } else if (command < notes.length) {
                     mixer.start(command, notes[command]);
                 }
             }

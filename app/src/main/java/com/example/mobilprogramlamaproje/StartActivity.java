@@ -46,6 +46,8 @@ public class StartActivity extends AppCompatActivity {
     private Button btnAiChallenge;
     private SwitchMaterial switchDarkMode;
 
+    private VoiceNotesCard voiceNotesCard;
+
     private EvrenApiClient evrenApiClient;
     private Call<EvrenApiClient.ChatCompletionResponse> activeChallengeCall;
 
@@ -126,6 +128,8 @@ public class StartActivity extends AppCompatActivity {
 
         btnAiChallenge.setOnClickListener(v -> requestAiChallenge());
 
+        voiceNotesCard = new VoiceNotesCard(this);
+
         btnStartGame.setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
             intent.putExtra(EXTRA_PLAYER_COUNT, playerCount);
@@ -190,6 +194,12 @@ public class StartActivity extends AppCompatActivity {
         btnPlusPlayer.setEnabled(playerCount < MAX_PLAYERS);
         btnMinusRound.setEnabled(maxRounds > MIN_ROUNDS);
         btnPlusRound.setEnabled(maxRounds < MAX_ROUNDS);
+    }
+
+    @Override
+    protected void onStop() {
+        voiceNotesCard.onStop();
+        super.onStop();
     }
 
     @Override
