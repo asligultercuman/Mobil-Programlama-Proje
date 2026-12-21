@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Koyu tema renkleri: values/colors.xml ile aynı isimler, koyu değerler -->
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Surfaces & Borders (Koyu Mor) -->
+    <color name="bg_canvas">#141218</color>
+    <color name="surface_card">#1F1B24</color>
+    <color name="surface_highlight">#2A2333</color>
+    <color name="surface_badge">#3A2F4D</color>
+    <color name="stroke_card">#3A3442</color>
+    <color name="stroke_highlight">#4D4063</color>
+    <color name="divider_subtle">#332D3A</color>
+
+    <!-- Typography -->
+    <color name="text_primary">#EEE8F2</color>
+    <color name="text_secondary">#B8AEC0</color>
+    <color name="text_accent">#CDB8F5</color>
+
+    <!-- Button Hierarchy -->
+    <color name="btn_primary_bg">#B79CF0</color>
+    <color name="btn_primary_text">#25143F</color>
+    <color name="btn_secondary_bg">#322C38</color>
+    <color name="btn_secondary_stroke">#544B5E</color>
+    <color name="btn_secondary_text">#EAE2EE</color>
+
+    <!-- Progress Indicator -->
+    <color name="progress_indicator">#B79CF0</color>
+    <color name="progress_track">#3A2F4D</color>
+
+    <!-- Koyu Note Pads -->
+    <color name="pad_ripple">#40CDB8F5</color>
+    <color name="pad_c4_bg">#55303F</color>
+    <color name="pad_c4_text">#FBDDE7</color>
+    <color name="pad_d4_bg">#43335F</color>
+    <color name="pad_d4_text">#E9DDFB</color>
+    <color name="pad_e4_bg">#51402F</color>
+    <color name="pad_e4_text">#F8E6D3</color>
+    <color name="pad_f4_bg">#29493F</color>
+    <color name="pad_f4_text">#D5F0E7</color>
+    <color name="pad_g4_bg">#602F42</color>
+    <color name="pad_g4_text">#FBDDE7</color>
+    <color name="pad_a4_bg">#4C3873</color>
+    <color name="pad_a4_text">#E9DDFB</color>
+    <color name="pad_b4_bg">#5A462C</color>
+    <color name="pad_b4_text">#F8E6D3</color>
+    <color name="pad_c5_bg">#245048</color>
+    <color name="pad_c5_text">#D5F0E7</color>
+
+    <!-- Elenen oyuncu için kısa arka plan uyarısı -->
+    <color name="eliminated_flash_bg">#5C1F1A</color>
+
+    <!-- Arka plandaki nota görselinin görünürlüğü (0 = görünmez, 1 = tam) -->
+    <item name="bg_notes_alpha" type="dimen" format="float">0.12</item>
+</resources>

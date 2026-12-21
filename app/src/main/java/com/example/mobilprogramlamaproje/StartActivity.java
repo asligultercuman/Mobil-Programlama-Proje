@@ -13,6 +13,8 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.google.android.material.switchmaterial.SwitchMaterial;
+
 import retrofit2.Call;
 
 public class StartActivity extends AppCompatActivity {
@@ -20,6 +22,9 @@ public class StartActivity extends AppCompatActivity {
     public static final String EXTRA_PLAYER_COUNT = "extra_player_count";
     public static final String EXTRA_MAX_ROUNDS = "extra_max_rounds";
     public static final String EXTRA_ROUND_CHALLENGE = "extra_round_challenge";
+
+    private static final String STATE_PLAYER_COUNT = "state_player_count";
+    private static final String STATE_MAX_ROUNDS = "state_max_rounds";
 
     private static final int MIN_PLAYERS = 2;
     private static final int MAX_PLAYERS = 8;
@@ -39,15 +44,21 @@ public class StartActivity extends AppCompatActivity {
     private Button btnMinusRound;
     private Button btnPlusRound;
     private Button btnAiChallenge;
+    private SwitchMaterial switchDarkMode;
 
     private EvrenApiClient evrenApiClient;
     private Call<EvrenApiClient.ChatCompletionResponse> activeChallengeCall;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemePrefs.applySavedTheme(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_start);
+        if (savedInstanceState != null) {
+            playerCount = savedInstanceState.getInt(STATE_PLAYER_COUNT, playerCount);
+            maxRounds = savedInstanceState.getInt(STATE_MAX_ROUNDS, maxRounds);
+        }
         View root = findViewById(R.id.startMain);
         final int initialLeft = root.getPaddingLeft();
         final int initialTop = root.getPaddingTop();
@@ -74,7 +85,18 @@ public class StartActivity extends AppCompatActivity {
         btnMinusRound = findViewById(R.id.btnMinusRound);
         btnPlusRound = findViewById(R.id.btnPlusRound);
         btnAiChallenge = findViewById(R.id.btnAiChallenge);
+        switchDarkMode = findViewById(R.id.switchDarkMode);
         Button btnStartGame = findViewById(R.id.btnStartGame);
+
+        if (switchDarkMode != null) {
+            boolean isDark = ThemePrefs.isDarkMode(this);
+            switchDarkMode.setChecked(isDark);
+            switchDarkMode.setText(isDark ? "Karanlık Mod: Açık" : "Karanlık Mod: Kapalı");
+            switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                buttonView.setText(isChecked ? "Karanlık Mod: Açık" : "Karanlık Mod: Kapalı");
+                ThemePrefs.setDarkMode(this, isChecked);
+            });
+        }
 
         btnMinusPlayer.setOnClickListener(v -> {
             if (playerCount > MIN_PLAYERS) {
@@ -118,6 +140,14 @@ public class StartActivity extends AppCompatActivity {
 
         updateSetupUi();
         updateChallengePreview();
+    }
+
+    // Tema değişince ekran yeniden oluşturulur; oyuncu ve tur seçimleri kaybolmasın.
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putInt(STATE_PLAYER_COUNT, playerCount);
+        outState.putInt(STATE_MAX_ROUNDS, maxRounds);
     }
 
     private void requestAiChallenge() {

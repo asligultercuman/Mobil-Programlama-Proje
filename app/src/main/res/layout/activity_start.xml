@@ -10,6 +10,7 @@
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop"
+        android:alpha="@dimen/bg_notes_alpha"
         android:src="@drawable/bg_music_notes_edges" />
 
     <ScrollView
@@ -24,329 +25,377 @@
         android:paddingEnd="24dp"
         android:paddingBottom="20dp">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="vertical">
-
-        <!-- Hero Brand Card -->
-        <com.google.android.material.card.MaterialCardView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:cardBackgroundColor="@color/surface_highlight"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/stroke_highlight"
-            app:strokeWidth="1dp">
+            android:gravity="center_vertical"
+            android:orientation="vertical">
 
-            <LinearLayout
+            <!-- Hero Brand Card -->
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:paddingStart="20dp"
-                android:paddingTop="22dp"
-                android:paddingEnd="20dp"
-                android:paddingBottom="22dp">
+                app:cardBackgroundColor="@color/surface_highlight"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke_highlight"
+                app:strokeWidth="1dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@color/surface_badge"
-                    android:paddingStart="14dp"
-                    android:paddingTop="6dp"
-                    android:paddingEnd="14dp"
-                    android:paddingBottom="6dp"
-                    android:text="Melodi Zinciri"
-                    android:textColor="@color/text_accent"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:text="@string/app_name"
-                    android:textColor="@color/text_primary"
-                    android:textSize="30sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:gravity="center"
-                    android:lineSpacingExtra="3dp"
-                    android:text="1. oyuncu melodiyi başlatır; sıradaki her oyuncu melodiyi tekrarlayıp 3 yeni nota ekler."
-                    android:textColor="@color/text_secondary"
-                    android:textSize="14sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Game Setup Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/surface_card"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="2dp"
-            app:strokeColor="@color/stroke_card"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="20dp"
-                android:paddingTop="18dp"
-                android:paddingEnd="20dp"
-                android:paddingBottom="18dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingBottom="14dp"
-                    android:text="Oyun Ayarları"
-                    android:textColor="@color/text_accent"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-
-                <!-- Player Count Row -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="4dp"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="22dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="22dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@color/surface_badge"
+                        android:paddingStart="14dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="14dp"
+                        android:paddingBottom="6dp"
+                        android:text="Melodi Zinciri"
+                        android:textColor="@color/text_accent"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:text="@string/app_name"
+                        android:textColor="@color/text_primary"
+                        android:textSize="30sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="3dp"
+                        android:text="1. oyuncu melodiyi başlatır; sıradaki her oyuncu melodiyi tekrarlayıp 3 yeni nota ekler."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Game Setup Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/surface_card"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="2dp"
+                app:strokeColor="@color/stroke_card"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="18dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingBottom="14dp"
+                        android:text="Oyun Ayarları"
+                        android:textColor="@color/text_accent"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Player Count Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Oyuncu Sayısı"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="2 – 8 oyuncu"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnMinusPlayer"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:insetLeft="0dp"
+                            android:insetTop="0dp"
+                            android:insetRight="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="−"
+                            android:textColor="@color/btn_secondary_text"
+                            android:textSize="20sp"
+                            app:backgroundTint="@color/btn_secondary_bg"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/btn_secondary_stroke"
+                            app:strokeWidth="1dp" />
+
+                        <TextView
+                            android:id="@+id/tvPlayerCountValue"
+                            android:layout_width="44dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="2"
+                            android:textColor="@color/text_primary"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPlusPlayer"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:insetLeft="0dp"
+                            android:insetTop="0dp"
+                            android:insetRight="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="+"
+                            android:textColor="@color/btn_secondary_text"
+                            android:textSize="20sp"
+                            app:backgroundTint="@color/btn_secondary_bg"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/btn_secondary_stroke"
+                            app:strokeWidth="1dp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/divider_subtle" />
+
+                    <!-- Max Rounds Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="14dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Maksimum Tur"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="1 – 20 tur"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnMinusRound"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:insetLeft="0dp"
+                            android:insetTop="0dp"
+                            android:insetRight="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="−"
+                            android:textColor="@color/btn_secondary_text"
+                            android:textSize="20sp"
+                            app:backgroundTint="@color/btn_secondary_bg"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/btn_secondary_stroke"
+                            app:strokeWidth="1dp" />
+
+                        <TextView
+                            android:id="@+id/tvMaxRoundsValue"
+                            android:layout_width="44dp"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:text="5"
+                            android:textColor="@color/text_primary"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPlusRound"
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:insetLeft="0dp"
+                            android:insetTop="0dp"
+                            android:insetRight="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="+"
+                            android:textColor="@color/btn_secondary_text"
+                            android:textSize="20sp"
+                            app:backgroundTint="@color/btn_secondary_bg"
+                            app:cornerRadius="12dp"
+                            app:strokeColor="@color/btn_secondary_stroke"
+                            app:strokeWidth="1dp" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="@color/divider_subtle" />
+
+                    <!-- Dark Mode Row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingTop="14dp"
+                        android:paddingBottom="4dp">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Karanlık Mod"
+                                android:textColor="@color/text_primary"
+                                android:textSize="16sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="SharedPreferences ile kaydedilir"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.switchmaterial.SwitchMaterial
+                            android:id="@+id/switchDarkMode"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Karanlık Mod: Kapalı"
+                            android:textColor="@color/text_primary"
+                            android:textSize="13sp"
+                            app:thumbTint="@color/btn_primary_bg"
+                            app:trackTint="@color/surface_badge" />
+                    </LinearLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Optional AI Challenge Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/surface_highlight"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/stroke_highlight"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="18dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="18dp"
                     android:paddingBottom="14dp">
 
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Oyuncu Sayısı"
-                            android:textColor="@color/text_primary"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="2 – 8 oyuncu"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
                     <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnMinusPlayer"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:insetLeft="0dp"
+                        android:id="@+id/btnAiChallenge"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="46dp"
                         android:insetTop="0dp"
-                        android:insetRight="0dp"
                         android:insetBottom="0dp"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:padding="0dp"
-                        android:text="−"
+                        android:text="AI Meydan Okuma"
+                        android:textAllCaps="false"
                         android:textColor="@color/btn_secondary_text"
-                        android:textSize="20sp"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
                         app:backgroundTint="@color/btn_secondary_bg"
-                        app:cornerRadius="12dp"
+                        app:cornerRadius="14dp"
                         app:strokeColor="@color/btn_secondary_stroke"
                         app:strokeWidth="1dp" />
 
                     <TextView
-                        android:id="@+id/tvPlayerCountValue"
-                        android:layout_width="44dp"
+                        android:id="@+id/tvChallengePreview"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
                         android:gravity="center"
-                        android:text="2"
-                        android:textColor="@color/text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnPlusPlayer"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:insetLeft="0dp"
-                        android:insetTop="0dp"
-                        android:insetRight="0dp"
-                        android:insetBottom="0dp"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:padding="0dp"
-                        android:text="+"
-                        android:textColor="@color/btn_secondary_text"
-                        android:textSize="20sp"
-                        app:backgroundTint="@color/btn_secondary_bg"
-                        app:cornerRadius="12dp"
-                        app:strokeColor="@color/btn_secondary_stroke"
-                        app:strokeWidth="1dp" />
+                        android:lineSpacingExtra="2dp"
+                        android:text="İsteğe bağlı: Tur için bir AI meydan okuma oluştur."
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
                 </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:background="@color/divider_subtle" />
-
-                <!-- Max Rounds Row -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingTop="14dp"
-                    android:paddingBottom="4dp">
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Maksimum Tur"
-                            android:textColor="@color/text_primary"
-                            android:textSize="16sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="1 – 20 tur"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnMinusRound"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:insetLeft="0dp"
-                        android:insetTop="0dp"
-                        android:insetRight="0dp"
-                        android:insetBottom="0dp"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:padding="0dp"
-                        android:text="−"
-                        android:textColor="@color/btn_secondary_text"
-                        android:textSize="20sp"
-                        app:backgroundTint="@color/btn_secondary_bg"
-                        app:cornerRadius="12dp"
-                        app:strokeColor="@color/btn_secondary_stroke"
-                        app:strokeWidth="1dp" />
-
-                    <TextView
-                        android:id="@+id/tvMaxRoundsValue"
-                        android:layout_width="44dp"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:text="5"
-                        android:textColor="@color/text_primary"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnPlusRound"
-                        android:layout_width="42dp"
-                        android:layout_height="42dp"
-                        android:insetLeft="0dp"
-                        android:insetTop="0dp"
-                        android:insetRight="0dp"
-                        android:insetBottom="0dp"
-                        android:minWidth="0dp"
-                        android:minHeight="0dp"
-                        android:padding="0dp"
-                        android:text="+"
-                        android:textColor="@color/btn_secondary_text"
-                        android:textSize="20sp"
-                        app:backgroundTint="@color/btn_secondary_bg"
-                        app:cornerRadius="12dp"
-                        app:strokeColor="@color/btn_secondary_stroke"
-                        app:strokeWidth="1dp" />
-                </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Optional AI Challenge Card -->
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            app:cardBackgroundColor="@color/surface_highlight"
-            app:cardCornerRadius="20dp"
-            app:cardElevation="0dp"
-            app:strokeColor="@color/stroke_highlight"
-            app:strokeWidth="1dp">
-
-            <LinearLayout
+            <!-- Primary Start Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnStartGame"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="18dp"
-                android:paddingTop="14dp"
-                android:paddingEnd="18dp"
-                android:paddingBottom="14dp">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnAiChallenge"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="46dp"
-                    android:insetTop="0dp"
-                    android:insetBottom="0dp"
-                    android:text="AI Meydan Okuma"
-                    android:textAllCaps="false"
-                    android:textColor="@color/btn_secondary_text"
-                    android:textSize="14sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/btn_secondary_bg"
-                    app:cornerRadius="14dp"
-                    app:strokeColor="@color/btn_secondary_stroke"
-                    app:strokeWidth="1dp" />
-
-                <TextView
-                    android:id="@+id/tvChallengePreview"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
-                    android:gravity="center"
-                    android:lineSpacingExtra="2dp"
-                    android:text="İsteğe bağlı: Tur için bir AI meydan okuma oluştur."
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
-
-        <!-- Primary Start Button -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnStartGame"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="16dp"
-            android:insetTop="0dp"
-            android:insetBottom="0dp"
-            android:text="Oyunu Başlat"
-            android:textAllCaps="false"
-            android:textColor="@color/btn_primary_text"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/btn_primary_bg"
-            app:cornerRadius="18dp" />
+                android:layout_height="54dp"
+                android:layout_marginTop="16dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:text="Oyunu Başlat"
+                android:textAllCaps="false"
+                android:textColor="@color/btn_primary_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/btn_primary_bg"
+                app:cornerRadius="18dp" />
         </LinearLayout>
     </ScrollView>
 </FrameLayout>

@@ -10,6 +10,7 @@
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop"
+        android:alpha="@dimen/bg_notes_alpha"
         android:src="@drawable/bg_music_notes_edges" />
 
     <LinearLayout
@@ -24,94 +25,95 @@
         android:paddingEnd="24dp"
         android:paddingBottom="20dp">
 
-    <!-- Top Contextual Gameplay Header -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingBottom="14dp">
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Melodi Zinciri"
-                android:textColor="@color/text_primary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="Sıra Tabanlı Melodi"
-                android:textColor="@color/text_secondary"
-                android:textSize="13sp" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvChainBadge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@color/surface_badge"
-            android:paddingStart="14dp"
-            android:paddingTop="7dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="7dp"
-            android:text="Tur 1/5 • 0"
-            android:textColor="@color/text_accent"
-            android:textSize="13sp"
-            android:textStyle="bold" />
-    </LinearLayout>
-
-    <!-- Turn & Status Card with Progress Bar -->
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        app:cardBackgroundColor="@color/surface_highlight"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="0dp"
-        app:strokeColor="@color/stroke_highlight"
-        app:strokeWidth="1dp">
-
+        <!-- Top Contextual Gameplay Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:paddingStart="18dp"
-            android:paddingTop="16dp"
-            android:paddingEnd="18dp"
-            android:paddingBottom="16dp">
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="14dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Melodi Zinciri"
+                    android:textColor="@color/text_primary"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="Sıra Tabanlı Melodi"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="13sp" />
+
+            </LinearLayout>
 
             <TextView
-                android:id="@+id/tvStatus"
-                android:layout_width="match_parent"
+                android:id="@+id/tvChainBadge"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:gravity="center"
-                android:minLines="2"
-                android:text="Tur 1 • Oyuncu 1: Başlangıç melodisini girin ve Bitti'ye basın"
-                android:textColor="@color/text_primary"
-                android:textSize="14sp"
+                android:background="@color/surface_badge"
+                android:paddingStart="14dp"
+                android:paddingTop="7dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="7dp"
+                android:text="Tur 1/5 • 0"
+                android:textColor="@color/text_accent"
+                android:textSize="13sp"
                 android:textStyle="bold" />
+        </LinearLayout>
 
-            <com.google.android.material.progressindicator.LinearProgressIndicator
-                android:id="@+id/progressTurn"
+        <!-- Turn & Status Card with Progress Bar -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@color/surface_highlight"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/stroke_highlight"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:max="100"
-                android:progress="0"
-                app:indicatorColor="@color/progress_indicator"
-                app:trackColor="@color/progress_track"
-                app:trackCornerRadius="4dp" />
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
+                android:orientation="vertical"
+                android:paddingStart="18dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="18dp"
+                android:paddingBottom="16dp">
+
+                <TextView
+                    android:id="@+id/tvStatus"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:minLines="2"
+                    android:text="Tur 1 • Oyuncu 1: Başlangıç melodisini girin ve Bitti'ye basın"
+                    android:textColor="@color/text_primary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progressTurn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:max="100"
+                    android:progress="0"
+                    app:indicatorColor="@color/progress_indicator"
+                    app:trackColor="@color/progress_track"
+                    app:trackCornerRadius="4dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
 
         <!-- Optional Round Challenge Banner -->
         <com.google.android.material.card.MaterialCardView
@@ -142,271 +144,271 @@
 
         <!-- 8-Pad Note Matrix (Pitch + Solfège labels) -->
         <com.google.android.material.card.MaterialCardView
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="16dp"
-        android:layout_weight="1"
-        app:cardBackgroundColor="@color/surface_card"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="2dp"
-        app:strokeColor="@color/stroke_card"
-        app:strokeWidth="1dp">
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:layout_weight="1"
+            app:cardBackgroundColor="@color/surface_card"
+            app:cardCornerRadius="24dp"
+            app:cardElevation="2dp"
+            app:strokeColor="@color/stroke_card"
+            app:strokeWidth="1dp">
 
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingTop="16dp"
+                android:paddingEnd="16dp"
+                android:paddingBottom="16dp">
+
+                <!-- Row 1: C4 (Do), D4 (Re) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote0"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="C4\nDo"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_c4_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_c4_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote1"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="D4\nRe"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_d4_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_d4_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+                </LinearLayout>
+
+                <!-- Row 2: E4 (Mi), F4 (Fa) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote2"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="E4\nMi"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_e4_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_e4_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote3"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="F4\nFa"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_f4_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_f4_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+                </LinearLayout>
+
+                <!-- Row 3: G4 (Sol), A4 (La) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote4"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="G4\nSol"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_g4_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_g4_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote5"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="A4\nLa"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_a4_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_a4_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+                </LinearLayout>
+
+                <!-- Row 4: B4 (Si), C5 (Do) -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote6"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="B4\nSi"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_b4_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_b4_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNote7"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_margin="8dp"
+                        android:layout_weight="1"
+                        android:elevation="2dp"
+                        android:insetLeft="0dp"
+                        android:insetTop="0dp"
+                        android:insetRight="0dp"
+                        android:insetBottom="0dp"
+                        android:text="C5\nDo"
+                        android:textAllCaps="false"
+                        android:textColor="@color/pad_c5_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        app:backgroundTint="@color/pad_c5_bg"
+                        app:cornerRadius="18dp"
+                        app:rippleColor="@color/pad_ripple"
+                        app:strokeColor="@color/note_pad_stroke"
+                        app:strokeWidth="1.5dp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Bottom Action Bar -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="vertical"
-            android:paddingStart="16dp"
-            android:paddingTop="16dp"
-            android:paddingEnd="16dp"
-            android:paddingBottom="16dp">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-            <!-- Row 1: C4 (Do), D4 (Re) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnReplay"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
                 android:layout_weight="1"
-                android:orientation="horizontal">
+                android:text="Tekrar Dinle"
+                android:textAllCaps="false"
+                android:textColor="@color/btn_secondary_text"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/btn_secondary_bg"
+                app:cornerRadius="16dp"
+                app:strokeColor="@color/btn_secondary_stroke"
+                app:strokeWidth="1dp" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote0"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="C4\nDo"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_c4_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_c4_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote1"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="D4\nRe"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_d4_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_d4_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-            </LinearLayout>
-
-            <!-- Row 2: E4 (Mi), F4 (Fa) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote2"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="E4\nMi"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_e4_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_e4_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote3"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="F4\nFa"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_f4_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_f4_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-            </LinearLayout>
-
-            <!-- Row 3: G4 (Sol), A4 (La) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote4"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="G4\nSol"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_g4_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_g4_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote5"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="A4\nLa"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_a4_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_a4_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-            </LinearLayout>
-
-            <!-- Row 4: B4 (Si), C5 (Do) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:orientation="horizontal">
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote6"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="B4\nSi"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_b4_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_b4_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnNote7"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_margin="8dp"
-                    android:layout_weight="1"
-                    android:elevation="2dp"
-                    android:insetLeft="0dp"
-                    android:insetTop="0dp"
-                    android:insetRight="0dp"
-                    android:insetBottom="0dp"
-                    android:text="C5\nDo"
-                    android:textAllCaps="false"
-                    android:textColor="@color/pad_c5_text"
-                    android:textSize="18sp"
-                    android:textStyle="bold"
-                    app:backgroundTint="@color/pad_c5_bg"
-                    app:cornerRadius="18dp"
-                    app:rippleColor="@color/pad_ripple"
-                    app:strokeColor="@color/note_pad_stroke"
-                    app:strokeWidth="1.5dp" />
-            </LinearLayout>
-        </LinearLayout>
-    </com.google.android.material.card.MaterialCardView>
-
-    <!-- Bottom Action Bar -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnReplay"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_weight="1"
-            android:text="Tekrar Dinle"
-            android:textAllCaps="false"
-            android:textColor="@color/btn_secondary_text"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/btn_secondary_bg"
-            app:cornerRadius="16dp"
-            app:strokeColor="@color/btn_secondary_stroke"
-            app:strokeWidth="1dp" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnAction"
-            android:layout_width="0dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="12dp"
-            android:layout_weight="1.3"
-            android:text="Bitti"
-            android:textAllCaps="false"
-            android:textColor="@color/btn_primary_text"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            app:backgroundTint="@color/btn_primary_bg"
-            app:cornerRadius="16dp" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAction"
+                android:layout_width="0dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1.3"
+                android:text="Bitti"
+                android:textAllCaps="false"
+                android:textColor="@color/btn_primary_text"
+                android:textSize="15sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/btn_primary_bg"
+                app:cornerRadius="16dp" />
         </LinearLayout>
 
     </LinearLayout>

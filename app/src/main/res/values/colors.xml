@@ -46,4 +46,10 @@
     <color name="pad_b4_text">#463628</color>
     <color name="pad_c5_bg">#D3EAE5</color>
     <color name="pad_c5_text">#263D37</color>
+
+    <!-- Elenen oyuncu için kısa arka plan uyarısı -->
+    <color name="eliminated_flash_bg">#FADBD8</color>
+
+    <!-- Arka plandaki nota görselinin görünürlüğü (0 = görünmez, 1 = tam) -->
+    <item name="bg_notes_alpha" type="dimen" format="float">1.0</item>
 </resources>

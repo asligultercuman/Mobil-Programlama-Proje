@@ -15,6 +15,7 @@ import androidx.activity.EdgeToEdge;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -40,7 +41,6 @@ public class MainActivity extends AppCompatActivity {
     private static final long GAME_OVER_DELAY_MS = 1100L;
     private static final int APPEND_COUNT = 3;
     private static final int DEFAULT_BG_COLOR = Color.TRANSPARENT;
-    private static final int ELIMINATED_BG_COLOR = Color.parseColor("#FADBD8");
 
     private View rootView;
     private TextView tvStatus;
@@ -85,6 +85,7 @@ public class MainActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        ThemePrefs.applySavedTheme(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_main);
@@ -344,7 +345,7 @@ public class MainActivity extends AppCompatActivity {
         btnAction.setEnabled(false);
 
         if (rootView != null) {
-            rootView.setBackgroundColor(ELIMINATED_BG_COLOR);
+            rootView.setBackgroundColor(ContextCompat.getColor(this, R.color.eliminated_flash_bg));
         }
         Toast.makeText(this, "Oyuncu " + (eliminatedPlayer + 1) + " elendi!", Toast.LENGTH_SHORT).show();
 
