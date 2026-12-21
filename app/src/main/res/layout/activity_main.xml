@@ -113,8 +113,35 @@
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <!-- 8-Pad Note Matrix (Pitch + Solfège labels) -->
-    <com.google.android.material.card.MaterialCardView
+        <!-- Optional Round Challenge Banner -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardRoundChallenge"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/surface_badge"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/stroke_highlight"
+            app:strokeWidth="1dp">
+
+            <TextView
+                android:id="@+id/tvRoundChallenge"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:paddingStart="14dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="10dp"
+                android:textColor="@color/text_accent"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 8-Pad Note Matrix (Pitch + Solfège labels) -->
+        <com.google.android.material.card.MaterialCardView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginTop="16dp"

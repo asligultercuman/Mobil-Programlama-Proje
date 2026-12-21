@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,25 +13,35 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import retrofit2.Call;
+
 public class StartActivity extends AppCompatActivity {
 
     public static final String EXTRA_PLAYER_COUNT = "extra_player_count";
     public static final String EXTRA_MAX_ROUNDS = "extra_max_rounds";
+    public static final String EXTRA_ROUND_CHALLENGE = "extra_round_challenge";
 
     private static final int MIN_PLAYERS = 2;
     private static final int MAX_PLAYERS = 8;
     private static final int MIN_ROUNDS = 1;
     private static final int MAX_ROUNDS = 20;
 
+    private static String cachedChallenge = "";
+
     private int playerCount = 2;
     private int maxRounds = 5;
 
     private TextView tvPlayerCountValue;
     private TextView tvMaxRoundsValue;
+    private TextView tvChallengePreview;
     private Button btnMinusPlayer;
     private Button btnPlusPlayer;
     private Button btnMinusRound;
     private Button btnPlusRound;
+    private Button btnAiChallenge;
+
+    private EvrenApiClient evrenApiClient;
+    private Call<EvrenApiClient.ChatCompletionResponse> activeChallengeCall;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,12 +64,16 @@ public class StartActivity extends AppCompatActivity {
             return insets;
         });
 
+        evrenApiClient = new EvrenApiClient();
+
         tvPlayerCountValue = findViewById(R.id.tvPlayerCountValue);
         tvMaxRoundsValue = findViewById(R.id.tvMaxRoundsValue);
+        tvChallengePreview = findViewById(R.id.tvChallengePreview);
         btnMinusPlayer = findViewById(R.id.btnMinusPlayer);
         btnPlusPlayer = findViewById(R.id.btnPlusPlayer);
         btnMinusRound = findViewById(R.id.btnMinusRound);
         btnPlusRound = findViewById(R.id.btnPlusRound);
+        btnAiChallenge = findViewById(R.id.btnAiChallenge);
         Button btnStartGame = findViewById(R.id.btnStartGame);
 
         btnMinusPlayer.setOnClickListener(v -> {
@@ -89,14 +104,51 @@ public class StartActivity extends AppCompatActivity {
             }
         });
 
+        btnAiChallenge.setOnClickListener(v -> requestAiChallenge());
+
         btnStartGame.setOnClickListener(v -> {
             Intent intent = new Intent(this, MainActivity.class);
             intent.putExtra(EXTRA_PLAYER_COUNT, playerCount);
             intent.putExtra(EXTRA_MAX_ROUNDS, maxRounds);
+            if (!cachedChallenge.isEmpty()) {
+                intent.putExtra(EXTRA_ROUND_CHALLENGE, cachedChallenge);
+            }
             startActivity(intent);
         });
 
         updateSetupUi();
+        updateChallengePreview();
+    }
+
+    private void requestAiChallenge() {
+        btnAiChallenge.setEnabled(false);
+        btnAiChallenge.setText("Yükleniyor...");
+
+        activeChallengeCall = evrenApiClient.fetchChallenge((challenge, fromAi) -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+            activeChallengeCall = null;
+            cachedChallenge = challenge != null ? challenge.trim() : "";
+            updateChallengePreview();
+            btnAiChallenge.setEnabled(true);
+            btnAiChallenge.setText("AI Meydan Okuma");
+            Toast.makeText(
+                    this,
+                    fromAi ? "AI meydan okuma yüklendi!" : "Yerel meydan okuma yüklendi",
+                    Toast.LENGTH_SHORT
+            ).show();
+        });
+    }
+
+    private void updateChallengePreview() {
+        if (!cachedChallenge.isEmpty()) {
+            tvChallengePreview.setText(cachedChallenge);
+            tvChallengePreview.setTextColor(getResources().getColor(R.color.text_primary, getTheme()));
+        } else {
+            tvChallengePreview.setText("İsteğe bağlı: Tur için bir AI meydan okuma oluştur.");
+            tvChallengePreview.setTextColor(getResources().getColor(R.color.text_secondary, getTheme()));
+        }
     }
 
     private void updateSetupUi() {
@@ -106,5 +158,14 @@ public class StartActivity extends AppCompatActivity {
         btnPlusPlayer.setEnabled(playerCount < MAX_PLAYERS);
         btnMinusRound.setEnabled(maxRounds > MIN_ROUNDS);
         btnPlusRound.setEnabled(maxRounds < MAX_ROUNDS);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (activeChallengeCall != null) {
+            activeChallengeCall.cancel();
+            activeChallengeCall = null;
+        }
+        super.onDestroy();
     }
 }

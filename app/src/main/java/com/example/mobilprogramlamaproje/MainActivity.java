@@ -123,8 +123,21 @@ public class MainActivity extends AppCompatActivity {
         soundManager = new SoundManager(this, noteResIds);
 
         bindViews();
+        applyRoundChallengeBanner();
         setupListeners();
         startNewGame();
+    }
+
+    private void applyRoundChallengeBanner() {
+        String roundChallenge = getIntent().getStringExtra(StartActivity.EXTRA_ROUND_CHALLENGE);
+        View cardRoundChallenge = findViewById(R.id.cardRoundChallenge);
+        TextView tvRoundChallenge = findViewById(R.id.tvRoundChallenge);
+        if (roundChallenge != null && !roundChallenge.trim().isEmpty()) {
+            tvRoundChallenge.setText("Meydan Okuma: " + roundChallenge.trim());
+            cardRoundChallenge.setVisibility(View.VISIBLE);
+        } else {
+            cardRoundChallenge.setVisibility(View.GONE);
+        }
     }
 
     private void bindViews() {
