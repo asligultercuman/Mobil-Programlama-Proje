@@ -64,13 +64,16 @@ public class StartActivity extends AppCompatActivity {
         final int initialTop = root.getPaddingTop();
         final int initialRight = root.getPaddingRight();
         final int initialBottom = root.getPaddingBottom();
+        final int bottomBufferPx = Math.round(24 * getResources().getDisplayMetrics().density);
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, insets) -> {
             Insets bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets navBars = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+            int bottomInset = Math.max(bars.bottom, navBars.bottom);
             v.setPadding(
                     initialLeft + bars.left,
                     initialTop + bars.top,
                     initialRight + bars.right,
-                    initialBottom + bars.bottom
+                    Math.max(initialBottom, bottomBufferPx) + bottomInset
             );
             return insets;
         });
@@ -89,9 +92,9 @@ public class StartActivity extends AppCompatActivity {
         if (switchDarkMode != null) {
             boolean isDark = ThemePrefs.isDarkMode(this);
             switchDarkMode.setChecked(isDark);
-            switchDarkMode.setText(isDark ? "Karanlık Mod: Açık" : "Karanlık Mod: Kapalı");
+            switchDarkMode.setText(isDark ? "Açık" : "Kapalı");
             switchDarkMode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-                buttonView.setText(isChecked ? "Karanlık Mod: Açık" : "Karanlık Mod: Kapalı");
+                buttonView.setText(isChecked ? "Açık" : "Kapalı");
                 ThemePrefs.setDarkMode(this, isChecked);
             });
         }

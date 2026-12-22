@@ -46,14 +46,6 @@
                     android:textSize="22sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="Sıra Tabanlı Melodi"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="13sp" />
-
             </LinearLayout>
 
             <TextView
